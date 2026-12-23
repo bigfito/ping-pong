@@ -26,5 +26,10 @@ EXPOSE 8080
 COPY --from=builder /build/handler/target/handler-0.0.1-SNAPSHOT.jar /app.jar
 COPY ./handler/datadog-tracer/dd-java-agent.jar /dd-java-agent.jar
 
+# Run as a dedicated non-root user
+RUN addgroup -S pingpong && adduser -S -G pingpong -H -D pingpong \
+    && chmod 1777 /tmp
+USER pingpong
+
 # Set the entrypoint command
 ENTRYPOINT ["java", "-javaagent:/dd-java-agent.jar", "-jar", "/app.jar","--spring.active.profile=prod"]

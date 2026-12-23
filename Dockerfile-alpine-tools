@@ -1,5 +1,5 @@
-# Use the latest slim Alpine Linux image as the base
-FROM alpine:latest
+# Pin Alpine to a stable release instead of the floating latest tag
+FROM alpine:3.25.1
 
 # Set metadata
 LABEL maintainer="Adolfo Orozco <bigfito@gmail.com>"
